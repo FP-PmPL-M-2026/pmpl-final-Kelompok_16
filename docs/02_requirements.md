@@ -1,0 +1,9 @@
+# Requirements (Kebutuhan)
+
+| ID | Requirements |
+| -- | ------------ |
+| <span style="background-color: rgba(243, 231, 155, 0.35); color: #000000; padding: 2px 6px; border-radius: 4px;">R1</span> | <span style="background-color: rgba(243, 231, 155, 0.35); color: #000000; padding: 2px 6px; border-radius: 4px;">User can view weather conditions based on the inputted location</span> |
+| <span style="background-color: rgba(250, 178, 127, 0.35); color: #000000; padding: 2px 6px; border-radius: 4px;">R2</span> | <span style="background-color: rgba(250, 178, 127, 0.35); color: #000000; padding: 2px 6px; border-radius: 4px;">User can view weather forecasts for the next 7 days</span> |
+| <span style="background-color: rgba(235, 127, 134, 0.25); color: #000000; padding: 2px 6px; border-radius: 4px;">R3</span> | <span style="background-color: rgba(235, 127, 134, 0.25); color: #000000; padding: 2px 6px; border-radius: 4px;">User can view atmospheric temperature based on the inputted location</span> |
+| <span style="background-color: rgba(185, 94, 154, 0.25); color: #000000; padding: 2px 6px; border-radius: 4px;">R4</span> | <span style="background-color: rgba(185, 94, 154, 0.25); color: #000000; padding: 2px 6px; border-radius: 4px;">User can change the atmospheric temperature unit based on the inputted location into Celcius, Reamur, Fahrenheit, or Kelvin</span> |
+| <span style="background-color: rgba(92, 83, 165, 0.25); color: #000000; padding: 2px 6px; border-radius: 4px;">R5</span> | <span style="background-color: rgba(92, 83, 165, 0.25); color: #000000; padding: 2px 6px; border-radius: 4px;">User can also view air quality based on the inputted location</span> |

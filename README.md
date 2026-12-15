@@ -45,7 +45,7 @@ pmpl-final-Kelompok_16/
 ├── docs/
 │   ├── 01_plan.md
 │   ├── 02_requirements.md
-│   ├── use_cases/
+│   ├── 03_use_case/
 |   |   ├── use_case.md
 │   |   └── use_case_diagram.png
 │   ├── 04_design.md

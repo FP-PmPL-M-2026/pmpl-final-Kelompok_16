@@ -11,6 +11,12 @@ from weather import (
 
 
 def clear_screen():
+    """Clear the terminal screen before redrawing the banner and menu.
+    
+        Returns:
+            None
+        """
+        # Windows terminals require 'cls', while macOS/Linux terminals use 'clear'.
     os.system("cls" if os.name == "nt" else "clear")
 
 
@@ -27,6 +33,12 @@ def show_banner():
 
 
 def get_location():
+    """Input until a valid location is resolved or the user chooses to quit.
+
+    Returns:
+        tuple[str, float, float] | None: (city_name, latitude, longitude),
+        or None if the user enters '0' to exit.
+    """
     while True:
         city_name = input("Masukkan nama lokasi (ketik 0 untuk keluar): ").strip()
         if city_name == "0":
@@ -46,6 +58,15 @@ def get_location():
 
 
 def show_menu(city_name, unit):
+    """Display the active location, active temperature unit, and menu options.
+
+    Args:
+        city_name (str): Currently selected location name.
+        unit (str): Active temperature unit code ('C', 'R', 'F', or 'K').
+
+    Returns:
+        None
+    """
     print(f'''
 Lokasi aktif : {city_name}
 Satuan suhu  : {unit}
@@ -62,6 +83,17 @@ Menu:
 
 
 def show_current_weather(city_name, latitude, longitude, unit):
+    """Fetch and print current weather conditions for the active location.
+
+    Args:
+        city_name (str): Display name of the location.
+        latitude (float): Location latitude.
+        longitude (float): Location longitude.
+        unit (str): Active temperature unit code.
+
+    Returns:
+        None
+    """
     weather = get_current_weather(latitude, longitude)
     temperature = format_temperature(weather["temperature_2m"], unit)
     print(f"\nCuaca saat ini di {city_name}:")
@@ -71,6 +103,17 @@ def show_current_weather(city_name, latitude, longitude, unit):
 
 
 def show_weekly_forecast(city_name, latitude, longitude, unit):
+    """Fetch and print the 7-day weather forecast for the active location.
+
+    Args:
+        city_name (str): Display name of the location.
+        latitude (float): Location latitude.
+        longitude (float): Location longitude.
+        unit (str): Active temperature unit code.
+
+    Returns:
+        None
+    """
     forecast = get_weekly_forecast(latitude, longitude)
     dates = forecast["time"]
     min_temps = forecast["temperature_2m_min"]
@@ -85,12 +128,29 @@ def show_weekly_forecast(city_name, latitude, longitude, unit):
 
 
 def show_temperature(city_name, latitude, longitude, unit):
+    """Fetch and print the current temperature in the active unit.
+
+    Args:
+        city_name (str): Display name of the location.
+        latitude (float): Location latitude.
+        longitude (float): Location longitude.
+        unit (str): Active temperature unit code.
+
+    Returns:
+        None
+    """
     weather = get_current_weather(latitude, longitude)
     temperature = format_temperature(weather["temperature_2m"], unit)
     print(f"\nSuhu saat ini di {city_name}: {temperature}")
 
 
 def set_temperature_unit():
+    """Guide the user for a temperature unit and validate the selection.
+
+    Returns:
+        str | None: Validated unit code ('C', 'R', 'F', or 'K'),
+        or None if the input is invalid so the caller keeps the previous unit.
+    """
     unit_input = input("Pilih satuan suhu (C/R/F/K, default C): ").strip().upper()
     if not unit_input:
         print(f"Satuan suhu diatur ke {DEFAULT_UNIT}.")
@@ -105,6 +165,16 @@ def set_temperature_unit():
 
 
 def show_air_quality(city_name, latitude, longitude):
+    """Fetch and print current air quality metrics for the active location.
+
+    Args:
+        city_name (str): Display name of the location.
+        latitude (float): Location latitude.
+        longitude (float): Location longitude.
+
+    Returns:
+        None
+    """
     air_quality = get_air_quality(latitude, longitude)
     print(f"\nKualitas udara saat ini di {city_name}:")
     print(f"- US AQI : {air_quality['us_aqi']}")
@@ -113,6 +183,11 @@ def show_air_quality(city_name, latitude, longitude):
 
 
 def main():
+    """Run the Langit Kita CLI interactive loop until the user quits.
+
+    Returns:
+        None
+    """
     unit = DEFAULT_UNIT
     clear_screen()
     show_banner()

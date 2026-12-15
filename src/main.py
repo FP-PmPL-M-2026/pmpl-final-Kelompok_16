@@ -1,7 +1,7 @@
 import os
 from requests import RequestException
 
-from convert import DEFAULT_UNIT, format_temperature, normalize_unit
+from convert import DEFAULT_UNIT, SUPPORTED_UNITS, format_temperature, normalize_unit
 from weather import (
     get_air_quality,
     get_coordinates,
@@ -91,7 +91,14 @@ def show_temperature(city_name, latitude, longitude, unit):
 
 
 def set_temperature_unit():
-    unit_input = input("Pilih satuan suhu (C/R/F/K, default C): ")
+    unit_input = input("Pilih satuan suhu (C/R/F/K, default C): ").strip().upper()
+    if not unit_input:
+        print(f"Satuan suhu diatur ke {DEFAULT_UNIT}.")
+        return DEFAULT_UNIT
+    if unit_input not in SUPPORTED_UNITS:
+        print("Input tidak valid. Pilih C, R, F, atau K.")
+        return None
+
     unit = normalize_unit(unit_input)
     print(f"Satuan suhu diatur ke {unit}.")
     return unit
@@ -136,7 +143,11 @@ def main():
             city_name, latitude, longitude = new_location
             continue
         elif chosen_menu == "4":
-            unit = set_temperature_unit()
+            new_unit = set_temperature_unit()
+            if not new_unit:
+                input("\nTekan Enter untuk kembali ke menu...")
+                continue
+            unit = new_unit
 
         try:
             if chosen_menu == "1":

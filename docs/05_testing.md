@@ -15,5 +15,12 @@
 | T10 | - | 0 | Quit the program | Quit the program | Pass |
 | T11 | - | !(0-6) | Invalid input selection | Invalid input selection | Pass |
 
+## Test Cases (Run 2)
+
+| ID | Requirement | Input | Expected | Actual | Result |
+|----|-------------|-------|----------|--------|--------|
+| T7 | R4 | 4, !(C/R/F/K) | Invalid input selection | Invalid input selection and the temperature unit is set to C. | Pass |
 ## Sumary
-- 11 test cases, Run 1: 10 Pass, 1 Fail.
+11 test cases:
+- Run 1: 10 Pass, 1 Fail.
+- Run 2: 11 Pass.
